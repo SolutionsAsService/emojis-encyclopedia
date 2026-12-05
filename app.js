@@ -2282,6 +2282,7 @@ RENDER RESULTS
 function renderResults() {
 
 if (!DOM.emojiGrid) return;
+renderPlate();
 
 const total =
 STATE.filteredEmojis.length;
@@ -2391,6 +2392,7 @@ document.createElement("article");
 
 card.className =
 "emoji-card";
+card.dataset.group = emoji.group || "";
 
 card.tabIndex = 0;
 
@@ -3878,3 +3880,41 @@ document.addEventListener(
 "DOMContentLoaded",
 init
 );
+
+
+/* ============================================================
+MAKEOVER: the plate (one tile per family, counts computed from the data)
+============================================================ */
+
+function renderPlate() {
+  const plate = document.getElementById("plate");
+  if (!plate || !STATE.emojis.length) return;
+  const counts = {};
+  STATE.emojis.forEach(e => { counts[e.group] = (counts[e.group] || 0) + 1; });
+  const total = STATE.emojis.length;
+  document.body.dataset.group =
+    STATE.selectedGroup === "all" ? "" : STATE.selectedGroup;
+  plate.querySelectorAll("[data-group]").forEach(tile => {
+    const n = counts[tile.dataset.group] || 0;
+    tile.querySelector(".tile-count").textContent = formatNumber(n);
+    tile.style.setProperty("--share", (n / total * 100).toFixed(1) + "%");
+    tile.setAttribute("aria-pressed", String(STATE.selectedGroup === tile.dataset.group));
+    if (tile.dataset.bound) return;
+    tile.dataset.bound = "1";
+    tile.addEventListener("click", () => {
+      const g = tile.dataset.group;
+      STATE.selectedGroup = STATE.selectedGroup === g ? "all" : g;
+      STATE.selectedSubgroup = "all";
+      STATE.visibleCount = CONFIG.INITIAL_RENDER_COUNT;
+      applyFilters();
+      renderGroupFilters();
+      renderSubgroupFilters();
+      renderResults();
+      updateURL();
+      if (STATE.selectedGroup !== "all") {
+        document.querySelector(".results-section")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+}

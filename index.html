@@ -25,7 +25,7 @@ content="emoji, emoji encyclopedia, unicode emoji, emoji search, emoji database,
 
 <meta
 name="theme-color"
-content="#ffffff"
+content="#16111F"
 
 >
 
@@ -41,6 +41,8 @@ content="#ffffff"
   <meta property="og:title" content="Emoji Encyclopedia — Search Every Emoji">
   <meta property="og:description" content="A searchable encyclopedia of Unicode emojis. Browse thousands of emojis by category, name, Unicode codepoint, and version.">
   <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://emojis-encyclopedia.shadw.app/android-chrome-512x512.png">
+  <meta property="og:url" content="https://emojis-encyclopedia.shadw.app/">
 
   <link
     rel="stylesheet"
@@ -156,35 +158,16 @@ content="#ffffff"
 
   <div class="hero-content">
 
-    <div class="hero-badge">
+    <p class="hero-kicker">Unicode Emoji Encyclopedia</p>
 
-      <span class="hero-badge-icon">
-        🌐
-      </span>
-
-      Unicode Emoji Database
-
-    </div>
-
-
-    <h1 class="hero-title">
-
-      Search the world's emoji language.
-
-    </h1>
-
+    <h1 class="hero-title">Every emoji, on one plate.</h1>
 
     <p class="hero-description">
-
-      Explore thousands of Unicode emojis. Search by name,
-      symbol, category, Unicode codepoint, or keyword.
-
+      Nine families, one search. Type a name, a codepoint or a
+      keyword, or pick a family from the plate.
     </p>
 
-
   </div>
-
-
 
   <!-- SEARCH -->
 
@@ -213,7 +196,7 @@ content="#ffffff"
         id="searchInput"
         class="search-input"
         type="search"
-        placeholder="Search emojis, names, codepoints..."
+        placeholder="Search emojis or codepoints"
         autocomplete="off"
         spellcheck="false"
         aria-label="Search emojis"
@@ -279,6 +262,17 @@ content="#ffffff"
   </div>
 
 
+<nav class="plate" id="plate" aria-label="Browse emojis by family">
+  <button type="button" class="plate-tile" data-group="Smileys-Emotion" aria-pressed="false"><span class="tile-glyph" aria-hidden="true">😀</span><span class="tile-name">Smileys</span><span class="tile-count">—</span><span class="tile-bar" aria-hidden="true"></span></button>
+  <button type="button" class="plate-tile" data-group="People-Body" aria-pressed="false"><span class="tile-glyph" aria-hidden="true">👋</span><span class="tile-name">People</span><span class="tile-count">—</span><span class="tile-bar" aria-hidden="true"></span></button>
+  <button type="button" class="plate-tile" data-group="Animals-Nature" aria-pressed="false"><span class="tile-glyph" aria-hidden="true">🐸</span><span class="tile-name">Animals</span><span class="tile-count">—</span><span class="tile-bar" aria-hidden="true"></span></button>
+  <button type="button" class="plate-tile" data-group="Food-Drink" aria-pressed="false"><span class="tile-glyph" aria-hidden="true">🍓</span><span class="tile-name">Food</span><span class="tile-count">—</span><span class="tile-bar" aria-hidden="true"></span></button>
+  <button type="button" class="plate-tile" data-group="Travel-Places" aria-pressed="false"><span class="tile-glyph" aria-hidden="true">🚀</span><span class="tile-name">Travel</span><span class="tile-count">—</span><span class="tile-bar" aria-hidden="true"></span></button>
+  <button type="button" class="plate-tile" data-group="Activities" aria-pressed="false"><span class="tile-glyph" aria-hidden="true">⚽</span><span class="tile-name">Activities</span><span class="tile-count">—</span><span class="tile-bar" aria-hidden="true"></span></button>
+  <button type="button" class="plate-tile" data-group="Objects" aria-pressed="false"><span class="tile-glyph" aria-hidden="true">💡</span><span class="tile-name">Objects</span><span class="tile-count">—</span><span class="tile-bar" aria-hidden="true"></span></button>
+  <button type="button" class="plate-tile" data-group="Symbols" aria-pressed="false"><span class="tile-glyph" aria-hidden="true">💜</span><span class="tile-name">Symbols</span><span class="tile-count">—</span><span class="tile-bar" aria-hidden="true"></span></button>
+  <button type="button" class="plate-tile" data-group="Flags" aria-pressed="false"><span class="tile-glyph" aria-hidden="true">🏁</span><span class="tile-name">Flags</span><span class="tile-count">—</span><span class="tile-bar" aria-hidden="true"></span></button>
+</nav>
 </div>
 
   </section>
